@@ -7,9 +7,11 @@ name: Promote to stable
 # The Claude plugin directory publishes from stable and validates every file
 # on it. It refuses scripts and build files from an organization that is not
 # Verified, so the CI tooling (.github/, Makefile, .gitignore) stays on main.
-# It also refuses images the Claude plugin does not need. The Claude manifest
-# takes its icon from a URL, and only the OpenAI manifests use assets/, so
-# assets/ stays on main too. The OpenAI zip is built from main.
+# It also refuses images the Claude plugin does not need, and text that names
+# setup files such as .mcp.json. The Claude manifest takes its icon from a URL,
+# and the OpenAI and Codex files (assets/, .codex-plugin/, .agents/,
+# plugin.json, mcp.json) stay on main too. The OpenAI zip and the Codex test
+# marketplace read main.
 # A release commit takes main's tree without those paths and has the previous
 # stable commit as its parent, so stable only moves forward.
 #
@@ -66,9 +68,10 @@ jobs:
           python3 - <<'PY' > release-tree.json
           import json
 
-          # Paths that stay on main: CI tooling and OpenAI-only images the Claude directory refuses.
+          # Paths that stay on main: CI tooling and the OpenAI and Codex files the Claude directory refuses.
           def is_tooling(path):
-              return path.startswith(('.github/', 'assets/')) or path in ('Makefile', '.gitignore')
+              return path.startswith(('.github/', 'assets/', '.codex-plugin/', '.agents/')) \
+                  or path in ('Makefile', '.gitignore', 'plugin.json', 'mcp.json')
 
           tree = json.load(open('main-tree.json'))
           if tree.get('truncated'):
