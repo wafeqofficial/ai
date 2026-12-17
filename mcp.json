@@ -3,7 +3,20 @@
   "mcpServers": {
     "wafeq": {
       "type": "streamable-http",
-      "url": "https://mcp.wafeq.com/mcp"
+      "url": "https://mcp.wafeq.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.wafeq.com/oauth2/mcp/authorize/",
+            "tokenUrl": "https://app.wafeq.com/oauth2/mcp/token/",
+            "registrationUrl": "https://app.wafeq.com/oauth2/mcp/register/",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
